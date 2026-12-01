@@ -24,7 +24,7 @@ Agent skills for running AI locally with [Lemonade](https://github.com/lemonade-
 
 ## Testing
 
-Every skill here is tested with [Skillscope](https://github.com/amd/skillscope), following the same approach as [amd/skills](https://github.com/amd/skills). There are three kinds of tests:
+Every skill here is tested with [Skillscope](https://github.com/amd/skillgauge), following the same approach as [amd/skills](https://github.com/amd/skills). There are three kinds of tests:
 
 * **Structural**: Checks that the skill is well formed, with the expected files, folder layout, and working references.
 * **Routing**: Checks that the skill triggers when it should and stays quiet when it shouldn't, even with the other skills installed alongside it.

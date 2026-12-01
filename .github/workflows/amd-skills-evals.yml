@@ -27,7 +27,7 @@ jobs:
       # Lets the routing and behavioral jobs trade a GitHub OIDC token for a
       # short-lived Anthropic token. A called workflow can only lower this.
       id-token: write
-    uses: amd/skillscope/.github/workflows/skill-evals.yml@v0.1.3
+    uses: amd/skillgauge/.github/workflows/skill-evals.yml@v0.1.3
     with:
       skill_globs: skills/*
       routing_room: all
