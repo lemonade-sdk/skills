@@ -6,14 +6,14 @@
 ../setup_local_ai.py.
 
 `lemonade` is the only valid CLI, but the name alone does not prove a binary is
-the modern build that drives the `lemond` service. An older `lemonade` left on
+the modern build. An older `lemonade` left on
 PATH answers to the name and then fails every subsequent command, so the script
 selects by capability (`lemonade status`) instead. These cases pin that
 behaviour, plus the install paths: winget on Windows and the Homebrew cask on
 macOS, each falling back to a downloaded installer only when the package
 manager is absent.
 
-The same `status` subcommand also reports where the service actually bound, so
+The same `status` subcommand also reports where the server actually bound, so
 the last case pins that the script asks rather than assuming DEFAULT_PORT: a
 server on another port must not read as "not running".
 
@@ -48,7 +48,7 @@ STALE_CLI_STDERR = (
 # What the modern CLI prints; the phrase is the discriminator.
 MODERN_CLI_STDOUT = "Server is running on port 13305\n\nVersion    11.7.0\n"
 
-# A service on a non-default port, as `status` reports it. The WebSocket line
+# A server on a non-default port, as `status` reports it. The WebSocket line
 # is included because it is a second port in the same output that endpoint
 # discovery must not pick up.
 OTHER_PORT = 45999
@@ -228,7 +228,7 @@ def test_port_discovery(tmpdir: Path, real_cli: str | None) -> None:
     stopped = str(
         _install_fake(tmpdir / "stopped", "lemonade", stdout="Server is not running\n")
     )
-    check("a stopped service reports no port", setup.discover_port(stopped) is None)
+    check("a stopped server reports no port", setup.discover_port(stopped) is None)
 
     check("discovery beats DEFAULT_PORT", setup.resolve_port(json_cli, None, None) == OTHER_PORT)
     check("an explicit port is never second-guessed", setup.resolve_port(json_cli, None, 9) == 9)
